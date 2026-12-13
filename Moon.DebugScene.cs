@@ -1,5 +1,6 @@
 #if DEBUG
 
+using System.Collections.Generic;
 using Godot.Editor;
 
 namespace Godot.MoonPlugin;
@@ -7,7 +8,6 @@ namespace Godot.MoonPlugin;
 public partial class MoonMain
 {
 
-    private static string DebugScenePath => MoonEditor.DebugScenePath;
     private string _lastPath = "";
 
     private void UpdateDebugScene()
@@ -19,9 +19,12 @@ public partial class MoonMain
         if (path == _lastPath) return;
         _lastPath = path;
 
-        using var f = FileAccess.Open(DebugScenePath, FileAccess.ModeFlags.Write);
-        f.StoreLine(path);
-        f.Close();
+        var param = new Dictionary<string, Variant>
+        {
+            { "path", path }
+        };
+
+        MoonEditor.UpdateDebugParam("moon_debug_scene", param);
     }
 
 }

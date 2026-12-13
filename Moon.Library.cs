@@ -307,8 +307,7 @@ public partial class MoonMain
         _libTimer += delta;
         if (_libTimer >= schedule)
         {
-            _libTimer -= schedule;
-            ProcessAssemblyList();
+            _libTimer = 0d;
             NotifyUpdateLibrary();
         }
     }
